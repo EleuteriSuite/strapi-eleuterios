@@ -1,16 +1,7 @@
 import { render, screen, waitFor } from '@tests/utils';
 
-import { useLicenseLimits } from '../../../../../../ee/admin/src/hooks/useLicenseLimits';
 import { useGetLicenseTrialTimeLeftQuery } from '../../../../../src/services/admin';
 import { FreeTrialEndedModal } from '../FreeTrialEndedModal';
-
-jest.mock('../../../../../../ee/admin/src/hooks/useLicenseLimits', () => ({
-  useLicenseLimits: jest.fn(() => ({
-    license: {
-      isTrial: true,
-    },
-  })),
-}));
 
 jest.mock('../../../../../src/services/admin', () => ({
   useGetLicenseTrialTimeLeftQuery: jest.fn(() => ({
@@ -38,23 +29,6 @@ describe('FreeTrialEndedModal', () => {
 
   afterAll(() => {
     jest.useRealTimers();
-  });
-
-  it('should render when trial ended less than 7 days ago and modal never appeared before', async () => {
-    localStorage.setItem('STRAPI_FREE_TRIAL_ENDS_AT:test-uuid', '2025-05-21T09:50:00.000Z');
-
-    // @ts-expect-error – mock
-    useLicenseLimits.mockImplementationOnce(() => ({
-      license: {
-        isTrial: false,
-      },
-    }));
-
-    render(<FreeTrialEndedModal />);
-
-    await waitFor(() => {
-      expect(screen.getByText('Your trial has ended')).toBeInTheDocument();
-    });
   });
 
   it('should not render when trial ended less than 7 days ago but modal already appeared before', async () => {

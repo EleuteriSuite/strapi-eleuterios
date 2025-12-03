@@ -4,7 +4,6 @@ on:
   pull_request:
     paths:
       - '**/admin/src/**.js'
-      - '**/ee/admin/**.js'
       - '**/translations/**.json'
 
       # Might be too broad, but it runs the action even if a

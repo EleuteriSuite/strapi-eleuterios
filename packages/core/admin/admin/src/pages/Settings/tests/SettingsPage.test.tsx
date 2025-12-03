@@ -15,14 +15,6 @@ jest.mock('../../../hooks/useMediaQuery', () => ({
   useMediaQuery: jest.fn(() => true),
 }));
 
-jest.mock('../../../../../ee/admin/src/hooks/useLicenseLimits', () => ({
-  useLicenseLimits: jest.fn(() => ({
-    license: {
-      features: [],
-    },
-  })),
-}));
-
 const LocationDisplay = () => {
   const location = useLocation();
 

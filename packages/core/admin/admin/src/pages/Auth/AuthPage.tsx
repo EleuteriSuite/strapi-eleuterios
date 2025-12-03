@@ -1,7 +1,6 @@
 import { Navigate, useLocation, useMatch } from 'react-router-dom';
 
 import { useAuth } from '../../features/Auth';
-import { useEnterprise } from '../../hooks/useEnterprise';
 import { useInitQuery } from '../../services/admin';
 
 import { Login as LoginCE } from './components/Login';
@@ -17,23 +16,8 @@ const AuthPage = () => {
   const authType = match?.params.authType;
   const { data } = useInitQuery();
   const { hasAdmin } = data ?? {};
-  const Login = useEnterprise(
-    LoginCE,
-    async () => (await import('../../../../ee/admin/src/pages/AuthPage/components/Login')).LoginEE
-  );
-  const forms = useEnterprise<FormDictionary, Partial<FormDictionary>>(
-    FORMS,
-    async () => (await import('../../../../ee/admin/src/pages/AuthPage/constants')).FORMS,
-    {
-      combine(ceForms, eeForms) {
-        return {
-          ...ceForms,
-          ...eeForms,
-        };
-      },
-      defaultValue: FORMS,
-    }
-  );
+  const Login = LoginCE;
+  const forms = ceForms;
 
   const { token } = useAuth('AuthPage', (auth) => auth);
 

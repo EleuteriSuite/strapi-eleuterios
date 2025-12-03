@@ -4,7 +4,6 @@ import { useIntl } from 'react-intl';
 import { useLocation } from 'react-router-dom';
 import { styled } from 'styled-components';
 
-import { useLicenseLimits } from '../../../../../ee/admin/src/hooks/useLicenseLimits';
 import { SubNav } from '../../../components/SubNav';
 import { useTracking } from '../../../features/Tracking';
 import { useSettingsMenu } from '../../../hooks/useSettingsMenu';
@@ -29,9 +28,6 @@ const SettingsNav = ({ isFullPage = false }: { isFullPage?: boolean }) => {
   const { formatMessage } = useIntl();
   const { trackUsage } = useTracking();
   const { pathname } = useLocation();
-  const { license } = useLicenseLimits();
-
-  const availableFeatureNames = license?.features.map((feature) => feature.name);
 
   const linksIdsToLicenseFeaturesNames: Record<LinkId, FeatureName> = {
     'content-releases': 'cms-content-releases',
@@ -95,7 +91,7 @@ const SettingsNav = ({ isFullPage = false }: { isFullPage?: boolean }) => {
                         {link?.licenseOnly && (
                           <Lightning
                             fill={
-                              (availableFeatureNames || []).includes(
+                              ([]).includes(
                                 linksIdsToLicenseFeaturesNames[link.id]
                               )
                                 ? 'primary600'

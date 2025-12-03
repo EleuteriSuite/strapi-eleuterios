@@ -8,8 +8,6 @@ import merge from 'lodash/merge';
 import pick from 'lodash/pick';
 import { RouterProvider } from 'react-router-dom';
 
-import { ADMIN_PERMISSIONS_EE, AUDIT_LOGS_DEFAULT_PAGE_SIZE } from '../../ee/admin/src/constants';
-
 import Logo from './assets/images/logo-strapi-2022.svg';
 import { ADMIN_PERMISSIONS_CE, HOOKS } from './constants';
 import { CustomFields } from './core/apis/CustomFields';
@@ -362,35 +360,6 @@ class StrapiApp {
     if (isFunction(customRegister)) {
       customRegister(this);
     }
-
-    // Register Audit Logs widget at the end of the widgets array
-    if (window.strapi.features.isEnabled(window.strapi.features.AUDIT_LOGS)) {
-      this.widgets.register([
-        {
-          icon: Clock,
-          title: {
-            id: 'widget.last-activity.title',
-            defaultMessage: 'Last activity',
-          },
-          component: async () => {
-            const { AuditLogsWidget } = await import(
-              '../../ee/admin/src/components/AuditLogs/Widgets'
-            );
-            return AuditLogsWidget;
-          },
-          pluginId: 'admin',
-          id: 'audit-logs',
-          link: {
-            label: {
-              id: 'widget.last-activity.link',
-              defaultMessage: 'Open Audit Logs',
-            },
-            href: `/settings/audit-logs?pageSize=${AUDIT_LOGS_DEFAULT_PAGE_SIZE}&page=1&sort=date:DESC`,
-          },
-          permissions: [{ action: 'admin::audit-logs.read' }],
-        },
-      ]);
-    }
   }
 
   async loadAdminTrads() {
@@ -508,7 +477,7 @@ class StrapiApp {
     this.store = configureStore(
       {
         admin_app: {
-          permissions: merge({}, ADMIN_PERMISSIONS_CE, ADMIN_PERMISSIONS_EE),
+          permissions: merge({}, ADMIN_PERMISSIONS_CE),
           theme: {
             availableThemes: [],
             currentTheme: (localStorage.getItem(THEME_LOCAL_STORAGE_KEY) || 'system') as ThemeName,

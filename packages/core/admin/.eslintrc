@@ -3,7 +3,7 @@
   "overrides": [
     {
       "files": ["**/*"],
-      "excludedFiles": ["admin/**/*", "ee/admin/**/*", "server/**/*"],
+      "excludedFiles": ["admin/**/*", "server/**/*"],
       "extends": ["custom/back"]
     }
   ]

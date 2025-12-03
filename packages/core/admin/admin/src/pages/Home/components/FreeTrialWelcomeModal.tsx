@@ -5,7 +5,6 @@ import { Cross } from '@strapi/icons';
 import { useIntl } from 'react-intl';
 import styled from 'styled-components';
 
-import { useLicenseLimits } from '../../../../../ee/admin/src/hooks/useLicenseLimits';
 import lightIllustration from '../../../assets/images/free-trial.png';
 import { useScopedPersistentState } from '../../../hooks/usePersistentState';
 
@@ -38,7 +37,6 @@ export const FreeTrialWelcomeModal = () => {
     'STRAPI_FREE_TRIAL_WELCOME_MODAL',
     false
   );
-  const { license } = useLicenseLimits();
 
   const handleClose = () => {
     setPreviouslyOpen(true);
@@ -53,7 +51,7 @@ export const FreeTrialWelcomeModal = () => {
     setOpen(isOpen);
   };
 
-  if (previouslyOpen || !license?.isTrial) {
+  if (previouslyOpen) {
     return null;
   }
 

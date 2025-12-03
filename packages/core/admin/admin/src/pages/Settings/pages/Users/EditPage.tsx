@@ -16,7 +16,6 @@ import { useTypedSelector } from '../../../../core/store/hooks';
 import { BackButton } from '../../../../features/BackButton';
 import { useNotification } from '../../../../features/Notifications';
 import { useAPIErrorHandler } from '../../../../hooks/useAPIErrorHandler';
-import { useEnterprise } from '../../../../hooks/useEnterprise';
 import { useRBAC } from '../../../../hooks/useRBAC';
 import { selectAdminPermissions } from '../../../../selectors';
 import { useAdminUsers, useUpdateUserMutation } from '../../../../services/users';
@@ -55,15 +54,7 @@ const EditPage = () => {
   const id = match?.params?.id ?? '';
   const navigate = useNavigate();
   const { toggleNotification } = useNotification();
-  const MagicLink = useEnterprise(
-    MagicLinkCE,
-    async () =>
-      (
-        await import(
-          '../../../../../../ee/admin/src/pages/SettingsPage/pages/Users/components/MagicLinkEE'
-        )
-      ).MagicLinkEE
-  );
+  const MagicLink = MagicLinkCE;
   const {
     _unstableFormatAPIError: formatAPIError,
     _unstableFormatValidationErrors: formatValidationErrors,

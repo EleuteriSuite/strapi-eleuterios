@@ -10,7 +10,6 @@ import { Page } from '../../../../components/PageHelpers';
 import { useAppInfo } from '../../../../features/AppInfo';
 import { useConfiguration } from '../../../../features/Configuration';
 import { useTracking } from '../../../../features/Tracking';
-import { useEnterprise } from '../../../../hooks/useEnterprise';
 import { useFetchClient } from '../../../../hooks/useFetchClient';
 import { useRBAC } from '../../../../hooks/useRBAC';
 import { selectAdminPermissions } from '../../../../selectors';
@@ -42,28 +41,9 @@ const ApplicationInfoPage = () => {
   const shouldUpdateStrapi = useAppInfo('ApplicationInfoPage', (state) => state.shouldUpdateStrapi);
   const strapiVersion = useAppInfo('ApplicationInfoPage', (state) => state.strapiVersion);
 
-  const AdminSeatInfo = useEnterprise(
-    AdminSeatInfoCE,
-    async () =>
-      (
-        await import(
-          '../../../../../../ee/admin/src/pages/SettingsPage/pages/ApplicationInfoPage/components/AdminSeatInfo'
-        )
-      ).AdminSeatInfoEE
-  );
+  const AdminSeatInfo = AdminSeatInfoCE;
   const isAiEnabled = window.strapi.ai?.enabled !== false;
-  const AIUsageData = useEnterprise(
-    AIUageDataCE,
-    async () =>
-      (
-        await import(
-          '../../../../../../ee/admin/src/pages/SettingsPage/pages/ApplicationInfoPage/components/AIUsage'
-        )
-      ).AIUsage,
-    {
-      enabled: isAiEnabled,
-    }
-  );
+  const AIUsageData = AIUageDataCE;
 
   const {
     allowedActions: { canRead, canUpdate },

@@ -18,7 +18,6 @@ import { useTypedSelector } from '../../../../core/store/hooks';
 import { useAuth } from '../../../../features/Auth';
 import { useNotification } from '../../../../features/Notifications';
 import { useAPIErrorHandler } from '../../../../hooks/useAPIErrorHandler';
-import { useEnterprise } from '../../../../hooks/useEnterprise';
 import { useRBAC } from '../../../../hooks/useRBAC';
 import { useAdminUsers, useDeleteManyUsersMutation } from '../../../../services/users';
 import { getDisplayName } from '../../../../utils/users';
@@ -47,15 +46,7 @@ const ListPageCE = () => {
   const { user: currentUser } = useAuth('ListPageCE', (auth) => auth);
   const { pagination, users = [] } = data ?? {};
 
-  const CreateAction = useEnterprise(
-    CreateActionCE,
-    async () =>
-      (
-        await import(
-          '../../../../../../ee/admin/src/pages/SettingsPage/pages/Users/components/CreateActionEE'
-        )
-      ).CreateActionEE
-  );
+  const CreateAction = CreateActionCE;
 
   const headers = TABLE_HEADERS.map((header) => ({
     ...header,
@@ -334,13 +325,7 @@ const FILTERS = [
 
 // component which determines whether this page should render the CE or EE page
 const ListPage = () => {
-  const UsersListPage = useEnterprise(
-    ListPageCE,
-    async () =>
-      // eslint-disable-next-line import/no-cycle
-      (await import('../../../../../../ee/admin/src/pages/SettingsPage/pages/Users/ListPage'))
-        .UserListPageEE
-  );
+  const UsersListPage = ListPageCE;
 
   // block rendering until the EE component is fully loaded
   if (!UsersListPage) {

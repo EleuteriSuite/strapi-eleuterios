@@ -13,7 +13,6 @@ import { Page } from '../../components/PageHelpers';
 import { WidgetResizeHandle } from '../../components/ResizeIndicator';
 import { Widget } from '../../components/WidgetHelpers';
 import { WidgetRoot } from '../../components/WidgetRoot';
-import { useEnterprise } from '../../ee';
 import { useAuth } from '../../features/Auth';
 import { useStrapiApp } from '../../features/StrapiApp';
 import { useWidgets } from '../../features/Widgets';
@@ -312,11 +311,7 @@ const HomePageCE = () => {
  * -----------------------------------------------------------------------------------------------*/
 
 const HomePage = () => {
-  const Page = useEnterprise(
-    HomePageCE,
-    // eslint-disable-next-line import/no-cycle
-    async () => (await import('../../../../ee/admin/src/pages/HomePage')).HomePageEE
-  );
+  const Page = HomePageCE;
 
   // block rendering until the EE component is fully loaded
   if (!Page) {

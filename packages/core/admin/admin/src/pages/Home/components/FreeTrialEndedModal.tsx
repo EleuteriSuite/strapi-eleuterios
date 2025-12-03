@@ -6,7 +6,6 @@ import { isAfter, subDays } from 'date-fns';
 import { useIntl } from 'react-intl';
 import styled from 'styled-components';
 
-import { useLicenseLimits } from '../../../../../ee/admin/src/hooks/useLicenseLimits';
 import { useScopedPersistentState } from '../../../hooks/usePersistentState';
 
 const StyledModalContent = styled(Modal.Content)`
@@ -39,18 +38,7 @@ export const FreeTrialEndedModal = () => {
     undefined
   );
 
-  const { license } = useLicenseLimits();
-
   const sevenDaysAgo = subDays(new Date(), 7);
-
-  // When the license is not a trial + not EE, and the cached trial end date is found in the localstorage, that means the trial has ended
-  // We show the banner to encourage the user to upgrade (for 7 days after the trial ends)
-  const isTrialEndedRecently = Boolean(
-    !license?.isTrial &&
-      !window.strapi.isEE &&
-      cachedTrialEndsAt &&
-      isAfter(new Date(cachedTrialEndsAt), sevenDaysAgo)
-  );
 
   const handleClose = () => {
     setPreviouslyOpen(true);
@@ -65,7 +53,7 @@ export const FreeTrialEndedModal = () => {
     setOpen(isOpen);
   };
 
-  if (!previouslyOpen && isTrialEndedRecently) {
+  if (!previouslyOpen) {
     return (
       <Modal.Root open={open} onOpenChange={handleOnOpenChange}>
         <StyledModalContent aria-labelledby="title">
